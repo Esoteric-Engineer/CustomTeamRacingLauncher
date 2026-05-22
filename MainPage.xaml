@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CustomTeamRacingLauncher.Models"
+             x:Class="CustomTeamRacingLauncher.MainPage"
+             Title="CTR Custom Tracks">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Search bar, shown once loading completes -->
+        <SearchBar 
+            x:Name="SearchBar"
+            Grid.Row="0"
+            IsVisible="False"
+            Placeholder="Search tracks..."
+            TextChanged="OnSearchTextChanged" />
+
+        <!-- Shown while fetching all pages -->
+        <ActivityIndicator 
+            x:Name="LoadingIndicator"
+            Grid.Row="1"
+            IsRunning="True"
+            IsVisible="True"
+            HorizontalOptions="Center"
+            VerticalOptions="Center" />
+
+        <!-- Shown if the network request fails -->
+        <Label 
+            x:Name="ErrorLabel"
+            Grid.Row="1"
+            IsVisible="False"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            HorizontalTextAlignment="Center"
+            Margin="24"
+            TextColor="Red" />
+
+        <!-- Track list, shown once loading completes -->
+        <CollectionView 
+                x:Name="TrackList"
+                Grid.Row="1"
+                IsVisible="False"
+                SelectionMode="Single"
+                SelectionChanged="OnTrackSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TrackEntry">
+                    <Border Padding="16,12"
+                            Margin="8,4"
+                            StrokeShape="RoundRectangle 6">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding DisplayName}"
+                                   FontAttributes="Bold"
+                                   FontSize="15" />
+                            <Label Text="{Binding DownloadUrl}"
+                                   FontSize="11"
+                                   TextColor="Gray"
+                                   LineBreakMode="CharacterWrap" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
